@@ -490,7 +490,7 @@ def _default_sigma() -> np.ndarray:
     return sigma
 ```
 
-The key structure: $\sigma_{0,0} = 25.0$ means the monetary dimension has high variance (low precision weight per unit), while $\sigma_{k,k} = 0.25$ for the moral dimensions means small moral differences are heavily penalized by the metric. This encodes the empirical observation that people are less sensitive to monetary differences than to moral differences --- one dollar more or less matters less than a small change in perceived fairness.
+The key structure: $\sigma_{0,0} = 25.0$ means the monetary dimension has high variance (low precision weight per unit), while $\sigma_{k,k} = 0.25$ for the moral dimensions means small moral differences are heavily penalized by the metric. This encodes the posit (not a measurement; Section 21.1) that people are less sensitive to monetary differences than to moral differences --- one dollar more or less matters less than a small change in perceived fairness.
 
 Then the vertices:
 
@@ -576,7 +576,7 @@ def prisoners_dilemma(sigma=None):
     return A, B
 ```
 
-The Nash equilibrium (projecting onto $d_1$ alone) predicts mutual defection: defecting yields \$5 vs. cooperating for \$3. But on the full 9D manifold, defection causes massive drops in fairness ($0.5 \to 0.1$), identity ($0.5 \to 0.2$), social impact ($0.0 \to -0.3$), and legitimacy ($0.5 \to 0.2$). The promise-breaking boundary ($\Delta d_8 = -0.3 < -0.5$? No --- $\Delta d_8 = 0.2 - 0.5 = -0.3$, which does not trigger at the $-0.5$ threshold) does not fire here, but the accumulated Mahalanobis cost across four moral dimensions makes defection more expensive than cooperation on the full manifold. The Bond Geodesic predicts cooperation --- consistent with empirical results showing significant cooperation rates in one-shot prisoner's dilemmas.
+The Nash equilibrium (projecting onto $d_1$ alone) predicts mutual defection: defecting yields \$5 vs. cooperating for \$3. But on the full 9D manifold, defection causes massive drops in fairness ($0.5 \to 0.1$), identity ($0.5 \to 0.2$), social impact ($0.0 \to -0.3$), and legitimacy ($0.5 \to 0.2$). The promise-breaking boundary does not fire here ($\Delta d_8 = 0.2 - 0.5 = -0.3$, above its $-0.5$ threshold), but the accumulated Mahalanobis cost across four moral dimensions makes defection more expensive than cooperation on the full manifold. On these inputs the Bond Geodesic ends at cooperation. The inputs are set by hand for the illustration and not fitted, so its agreement in direction with the cooperation observed in one-shot prisoner's dilemmas illustrates the construction and does not test it.
 
 ### 6.6.3 The Public Goods Game
 
@@ -596,7 +596,7 @@ for contrib_pct in [0, 25, 50, 75, 100]:
     social = -0.4 + 0.8 * (contrib_pct / 100)
 ```
 
-The Bond Geodesic on this complex predicts moderate contributions (approximately 50%), because the identity and social impact costs of contributing nothing ($d_7 = 0.2$, $d_6 = -0.4$) create large Mahalanobis distances from the start state, while the monetary cost of contributing is discounted by the high variance of the Consequences dimension. The prediction matches the first-round empirical average.
+The Bond Geodesic on this complex predicts moderate contributions (approximately 50%), because the identity and social impact costs of contributing nothing ($d_7 = 0.2$, $d_6 = -0.4$) create large Mahalanobis distances from the start state, while the monetary cost of contributing is discounted by the high variance of the Consequences dimension. The computation is not recorded in this volume (of this chapter's computations, Section 21.8 records only the edge weights of Section 6.6.1), and its inputs are set by hand, not fitted. That its value falls in the first-round range of 40--60% illustrates the construction and does not test it.
 
 ---
 
@@ -640,7 +640,7 @@ This chapter developed the complete pathfinding pipeline for decision manifolds:
 
 5. **A* with manifold heuristics** adapts the classical algorithm to non-Euclidean edge weights. Three heuristics --- zero (Dijkstra), Euclidean, and moral --- encode different System 1 models within the dual-process cognitive framework. The moral heuristic $h_M(n) = \sum_k \beta_k \cdot P(\text{cross boundary } k)$ is the distinctive contribution, encoding fast emotional judgment as an A* heuristic with a precise admissibility condition. Section 6.5 developed this machinery.
 
-6. **Concrete examples** from `eris-econ` demonstrated the framework's explanatory power. The ultimatum game prediction of a positive offer (20% under the default covariance, against the 40--50% observed), the prisoner's dilemma prediction of cooperation, and the public goods game prediction of moderate contributions all agree in direction with empirical data and diverge from Nash equilibrium predictions. Section 6.6 traced the computations step by step.
+6. **Concrete examples** from `eris-econ` illustrated the construction. The ultimatum game prediction of a positive offer (20% under the default covariance, against the 40--50% observed), the prisoner's dilemma prediction of cooperation, and the public goods game prediction of moderate contributions all agree in direction with empirical data and diverge from Nash equilibrium predictions. Their inputs are set by hand, so the agreement illustrates the model and is not a measurement (Section 21.8). Section 6.6 traced the computations step by step.
 
 In Chapter 7, we extend from single-agent pathfinding to multi-agent interaction. When two or more decision complexes are coupled --- when each agent's edge weights depend on the other agents' chosen paths --- the Bond Geodesic becomes a fixed point of a coupled optimization. The result is the *Bond Geodesic Equilibrium* (BGE): a strategy profile in which each agent's path is optimal given the paths of all others. We will prove that Nash equilibrium emerges as a special case --- the projection of the BGE onto the $d_1$ (Consequences) axis alone. The geometric framework does not replace game theory; it *generalizes* it to the full decision manifold, recovering classical results as a degenerate case while explaining the behavioral anomalies that classical theory cannot.
 

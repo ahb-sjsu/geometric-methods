@@ -166,7 +166,7 @@ As Chapter 5 demonstrated, the most discriminative features for coda classificat
 
 The power of the topological approach emerges from a specific invariance: persistent homology is invariant to continuous deformation of the point cloud. Stretching time uniformly (changing tempo) is a continuous deformation that preserves topology. This means two renditions of the same rhythmic pattern at different speeds produce the same topological features --- exactly the invariance needed for coda classification, where rhythm is the most fundamental structural feature and tempo is a secondary modifier.
 
-Two codas with identical ICI histograms but different ordering --- say, accelerating versus decelerating rhythm --- produce topologically distinct attractors despite being spectrally and distributionally indistinguishable. This is the complementarity between TDA (Chapter 5) and SPD analysis (Chapter 4): the former captures temporal organization, the latter captures spectral structure. Together they span the full information content of a coda.
+Two codas with identical ICI histograms but different ordering --- say, fast-fast-slow-slow against fast-slow-fast-slow --- can produce topologically distinct attractors despite being spectrally and distributionally indistinguishable. Reversal is an exception: an accelerating coda and its decelerating mirror image have identical persistence diagrams, because the delay vectors of the reversed sequence are those of the original with their coordinates in reverse order (Section 5.7.3). This is the complementarity between TDA (Chapter 5) and SPD analysis (Chapter 4): the former captures temporal organization, the latter captures spectral structure. Together they span the full information content of a coda.
 
 ---
 

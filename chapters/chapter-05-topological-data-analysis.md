@@ -390,7 +390,7 @@ We now apply the full TDA pipeline to a problem where topological analysis revea
 
 Sperm whales (*Physeter macrocephalus*) communicate through stereotyped sequences of broadband clicks called *codas*. Recent research has revealed that these codas possess a combinatorial phonetic system with rhythm, tempo, rubato, and ornamentation combining hierarchically — far more structured than simple click counting would suggest (Sharma et al., *Nature Communications*, 2024). Different social units (clans) use distinct coda repertoires, and the temporal micro-structure of clicks within a coda carries clan-specific signatures.
 
-Standard approaches analyze codas through their spectral content (frequency-domain features) or inter-click interval (ICI) histograms. These methods capture *what* the whale produces (which frequencies, which intervals) but not *how* the production unfolds over time. Two codas with identical ICI histograms but different ordering — say, accelerating versus decelerating rhythm — are indistinguishable spectrally but dynamically distinct.
+Standard approaches analyze codas through their spectral content (frequency-domain features) or inter-click interval (ICI) histograms. These methods capture *what* the whale produces (which frequencies, which intervals) but not *how* the production unfolds over time. Two codas with identical ICI histograms but different ordering — say, fast-fast-slow-slow against fast-slow-fast-slow — are indistinguishable spectrally but dynamically distinct.
 
 ### 5.7.2 Topological Approach
 
@@ -414,7 +414,7 @@ The power of the topological approach is best understood through contrast with s
 
 **ICI histograms** capture the *distribution* of inter-click intervals but discard their ordering. A coda that goes fast-fast-slow-slow and one that goes fast-slow-fast-slow produce identical ICI histograms. This is a serious loss of information for codas where rhythm pattern, not just rhythm rate, carries communicative content.
 
-**TDA features** capture the *shape of the dynamical trajectory* in delay-coordinate space. This shape reflects the temporal organization — the ordering, the cyclicity, the clustering of intervals — in a way that is invariant to absolute tempo (stretching time uniformly is a continuous deformation that preserves topology) but sensitive to structural pattern. Two codas with different rhythmic organizations produce topologically distinct attractors even if their ICI histograms and spectral content are identical.
+**TDA features** capture the *shape of the dynamical trajectory* in delay-coordinate space. This shape reflects the temporal organization — the ordering, the cyclicity, the clustering of intervals — in a way that is invariant to absolute tempo (stretching time uniformly is a continuous deformation that preserves topology) but sensitive to structural pattern. Two codas with different rhythmic organizations can produce topologically distinct attractors even if their ICI histograms and spectral content are identical. A coda and its reversal cannot. The delay vectors of the reversed sequence are those of the original with their coordinates in reverse order, a permutation of the axes that preserves every pairwise distance and commutes with the per-coordinate normalization of Section 5.6, so the two clouds have identical Vietoris-Rips persistence diagrams. An accelerating coda and its decelerating mirror image therefore have the same topological features.
 
 ### 5.7.4 Practical Pipeline
 
